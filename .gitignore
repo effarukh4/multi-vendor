@@ -1,0 +1,15 @@
+# secrets - NEVER commit
+.env
+**/.env
+.env.*
+**/.env.*
+!**/.env.example
+
+# dependencies / builds
+node_modules/
+frontend/build/
+frontend/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store

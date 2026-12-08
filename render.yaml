@@ -1,0 +1,42 @@
+# Render Blueprint (untested template) - backend API + socket server.
+# Frontend: deploy /frontend to Vercel (see docs/deployment-guide.md).
+services:
+  - type: web
+    name: marketplace-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_ENV, value: PRODUCTION }
+      - { key: CLIENT_URLS, sync: false }
+      - { key: DB_URL, sync: false }
+      - { key: JWT_SECRET_KEY, generateValue: true }
+      - { key: JWT_EXPIRES, value: 7d }
+      - { key: FRONTEND_URL, sync: false }
+      - { key: ACTIVATION_SECRET, generateValue: true }
+      - { key: SMPT_SERVICE, value: gmail }
+      - { key: SMPT_HOST, value: smtp.gmail.com }
+      - { key: SMPT_PORT, value: "465" }
+      - { key: SMPT_MAIL, sync: false }
+      - { key: SMPT_PASSWORD, sync: false }
+      - { key: CLOUDINARY_NAME, sync: false }
+      - { key: CLOUDINARY_API_KEY, sync: false }
+      - { key: CLOUDINARY_API_SECRET, sync: false }
+      - { key: STRIPE_API_KEY, sync: false }
+      - { key: STRIPE_SECRET_KEY, sync: false }
+      - { key: STRIPE_WEBHOOK_SECRET, sync: false }
+      - { key: PAYPAL_CLIENT_ID, sync: false }
+      - { key: PAYPAL_CLIENT_SECRET, sync: false }
+      - { key: PAYPAL_MODE, value: sandbox }
+      - { key: CURRENCY, value: usd }
+  - type: web
+    name: marketplace-socket
+    runtime: node
+    rootDir: socket
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - { key: CLIENT_URLS, sync: false }
