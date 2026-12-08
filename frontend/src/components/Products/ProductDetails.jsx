@@ -18,6 +18,7 @@ import { addTocart } from "../../redux/actions/cart";
 import { toast } from "react-toastify";
 import Ratings from "./Ratings";
 import axios from "axios";
+import ProductImage from "./ProductImage";
 
 const ProductDetails = ({ data }) => {
   const { wishlist } = useSelector((state) => state.wishlist);
@@ -119,32 +120,28 @@ const ProductDetails = ({ data }) => {
           <div className="w-full py-5">
             <div className="block w-full 800px:flex">
               <div className="w-full 800px:w-[50%]">
-                <img
-                  src={`${data && data.images[select]?.url}`}
-                  alt=""
-                  className="w-[80%]"
-                />
-                <div className="w-full flex">
+                <div className="flex aspect-square max-h-[520px] items-center justify-center overflow-hidden rounded-md bg-[#f0f1f5]">
+                  <ProductImage
+                    src={data.images?.[select]?.url}
+                    alt={data.name}
+                    loading="eager"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="mt-3 flex w-full gap-3 overflow-x-auto pb-2">
                   {data &&
                     data.images.map((i, index) => (
-                      <div
-                        className={`${
-                          select === 0 ? "border" : "null"
-                        } cursor-pointer`}
+                      <button
+                        type="button"
+                        key={`${i.public_id}-${index}`}
+                        aria-label={`View image ${index + 1} of ${data.name}`}
+                        aria-pressed={select === index}
+                        className={`shrink-0 overflow-hidden rounded-md border-2 ${select === index ? "border-[#3321c8]" : "border-transparent"}`}
+                        onClick={() => setSelect(index)}
                       >
-                        <img
-                          src={`${i?.url}`}
-                          alt=""
-                          className="h-[200px] overflow-hidden mr-3 mt-3"
-                          onClick={() => setSelect(index)}
-                        />
-                      </div>
+                        <ProductImage src={i?.url} alt={`${data.name}, image ${index + 1}`} className="h-20 w-20 object-cover" />
+                      </button>
                     ))}
-                  <div
-                    className={`${
-                      select === 1 ? "border" : "null"
-                    } cursor-pointer`}
-                  ></div>
                 </div>
               </div>
               <div className="w-full 800px:w-[50%] pt-5">

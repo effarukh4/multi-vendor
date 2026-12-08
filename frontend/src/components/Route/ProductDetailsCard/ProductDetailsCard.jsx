@@ -10,6 +10,7 @@ import { Link } from "react-router-dom";
 import styles from "../../../styles/styles";
 import { useDispatch, useSelector } from "react-redux";
 import { toast } from "react-toastify";
+import ProductImage from "../../Products/ProductImage";
 import { addTocart } from "../../../redux/actions/cart";
 import {
   addToWishlist,
@@ -82,7 +83,7 @@ const ProductDetailsCard = ({ setOpen, data }) => {
 
             <div className="block w-full 800px:flex">
               <div className="w-full 800px:w-[50%]">
-                <img src={`${data.images && data.images[0]?.url}`} alt="" />
+                <ProductImage src={data.images?.[0]?.url} alt={data.name} className="max-h-80 w-full object-contain" />
                 <div className="flex">
                   <Link to={`/shop/preview/${data.shop._id}`} className="flex">
                     <img

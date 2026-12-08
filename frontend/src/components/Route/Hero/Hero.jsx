@@ -1,41 +1,37 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { brand } from "../../../brand";
+import ProductImage from "../../Products/ProductImage";
 
 const Hero = () => (
-  <section className="relative w-full overflow-hidden bg-gradient-to-br from-[#eef0ff] via-white to-[#f3e8ff]">
-    <div className="absolute -top-24 -right-24 h-[380px] w-[380px] rounded-full bg-[#3321c8]/10 blur-2xl" aria-hidden="true" />
-    <div className="absolute -bottom-32 left-1/3 h-[300px] w-[300px] rounded-full bg-[#f63b60]/10 blur-2xl" aria-hidden="true" />
-    <div className="relative w-11/12 mx-auto min-h-[60vh] 800px:min-h-[70vh] flex items-center">
-      <div className="w-full 800px:w-[60%] py-12">
+  <section className="w-full bg-white">
+    <div className="mx-auto grid w-11/12 grid-cols-1 items-center gap-7 py-8 md:min-h-[500px] md:grid-cols-[1.05fr_0.95fr] md:gap-10 md:py-12">
+      <div className="py-2 md:py-8">
         <span className="inline-block rounded-full bg-[#3321c8]/10 px-4 py-1 text-[14px] font-[500] text-[#3321c8]">
           Many sellers · one cart · one checkout
         </span>
-        <h1 className="mt-5 text-[34px] leading-[1.15] 800px:text-[58px] font-[700] text-[#1b1464] font-Poppins">
+        <h1 className="mt-5 max-w-[620px] text-[34px] leading-[1.15] font-[700] text-[#1b1464] font-Poppins md:text-[52px]">
           Discover products you love from independent sellers
         </h1>
         <p className="mt-5 max-w-[560px] text-[16px] 800px:text-[18px] text-[#00000099]">
           {brand.tagline} Compare prices, chat with sellers and pay securely — all in one place.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <Link to="/products" className="rounded-xl bg-[#3321c8] px-8 py-3.5 text-white font-[500] shadow hover:bg-[#2a1aa8] transition">
+          <Link to="/products" className="rounded-md bg-[#3321c8] px-7 py-3.5 text-white font-[500] shadow-sm transition hover:bg-[#2a1aa8]">
             Shop now
           </Link>
-          <Link to="/shop-create" className="rounded-xl border border-[#3321c8] px-8 py-3.5 text-[#3321c8] font-[500] hover:bg-[#3321c8]/5 transition">
+          <Link to="/shop-create" className="rounded-md border border-[#3321c8] px-7 py-3.5 text-[#3321c8] font-[500] transition hover:bg-[#3321c8]/5">
             Become a seller
           </Link>
         </div>
       </div>
-      <div className="hidden 1000px:flex w-[40%] justify-center" aria-hidden="true">
-        <svg viewBox="0 0 320 320" className="w-[360px]">
-          <rect x="40" y="70" width="240" height="190" rx="24" fill="#3321c8" opacity=".92" />
-          <rect x="72" y="104" width="176" height="14" rx="7" fill="#fff" opacity=".9" />
-          <rect x="72" y="132" width="120" height="14" rx="7" fill="#fff" opacity=".6" />
-          <circle cx="104" cy="214" r="26" fill="#f63b60" />
-          <rect x="146" y="196" width="102" height="14" rx="7" fill="#fff" opacity=".9" />
-          <rect x="146" y="222" width="70" height="12" rx="6" fill="#fff" opacity=".6" />
-          <path d="M108 70v-10a52 52 0 0 1 104 0v10" fill="none" stroke="#1b1464" strokeWidth="10" strokeLinecap="round" />
-        </svg>
+      <div className="h-[190px] overflow-hidden rounded-md bg-[#f0f1f5] sm:h-[260px] md:h-[390px]">
+        <ProductImage
+          src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=85"
+          alt="A selection of products ready to shop"
+          loading="eager"
+          className="h-full w-full object-cover"
+        />
       </div>
     </div>
   </section>

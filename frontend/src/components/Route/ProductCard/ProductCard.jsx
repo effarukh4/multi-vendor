@@ -19,6 +19,7 @@ import { useEffect } from "react";
 import { addTocart } from "../../../redux/actions/cart";
 import { toast } from "react-toastify";
 import Ratings from "../../Products/Ratings";
+import ProductImage from "../../Products/ProductImage";
 
 const ProductCard = ({ data,isEvent }) => {
   const { wishlist } = useSelector((state) => state.wishlist);
@@ -62,30 +63,27 @@ const ProductCard = ({ data,isEvent }) => {
 
   return (
     <>
-      <div className="w-full h-[370px] bg-white rounded-lg shadow-sm p-3 relative cursor-pointer">
-        <div className="flex justify-end"></div>
-        <Link to={`${isEvent === true ? `/product/${data._id}?isEvent=true` : `/product/${data._id}`}`}>
-          <img
-            src={`${data.images && data.images[0]?.url}`}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            className="w-full h-[170px] object-contain"
+      <article className="relative flex h-full min-h-[350px] flex-col rounded-lg border border-gray-100 bg-white p-3 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+        <Link className="block overflow-hidden rounded-md bg-[#f0f1f5]" to={`${isEvent === true ? `/product/${data._id}?isEvent=true` : `/product/${data._id}`}`}>
+          <ProductImage
+            src={data.images?.[0]?.url}
+            alt={data.name}
+            className="h-[150px] w-full object-cover sm:h-[170px]"
           />
         </Link>
-        <Link to={`/shop/preview/${data?.shop._id}`}>
-          <h5 className={`${styles.shop_name}`}>{data.shop.name}</h5>
+        <Link className="mt-3 text-sm text-gray-500 hover:text-[#3321c8]" to={`/shop/preview/${data?.shop?._id}`}>
+          {data.shop?.name}
         </Link>
         <Link to={`${isEvent === true ? `/product/${data._id}?isEvent=true` : `/product/${data._id}`}`}>
-          <h4 className="pb-3 font-[500]">
+          <h4 className="mt-1 min-h-10 pb-1 font-[500] leading-5">
             {data.name.length > 40 ? data.name.slice(0, 40) + "..." : data.name}
           </h4>
 
           <div className="flex">
-          <Ratings rating={data?.ratings} />
+            <Ratings rating={data?.ratings} />
           </div>
 
-          <div className="py-2 flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2 py-2">
             <div className="flex">
               <h5 className={`${styles.productDiscountPrice}`}>
                 {data.originalPrice === 0
@@ -97,48 +95,31 @@ const ProductCard = ({ data,isEvent }) => {
                 {data.originalPrice ? data.originalPrice + " $" : null}
               </h4>
             </div>
-            <span className="font-[400] text-[17px] text-[#68d284]">
+            <span className="whitespace-nowrap text-sm font-[400] text-[#39865a]">
               {data?.sold_out} sold
             </span>
           </div>
         </Link>
 
-        {/* side options */}
-        <div>
+        <div className="absolute right-5 top-5 flex flex-col gap-2">
           {click ? (
-            <AiFillHeart
-              size={22}
-              className="cursor-pointer absolute right-2 top-5"
-              onClick={() => removeFromWishlistHandler(data)}
-              color={click ? "red" : "#333"}
-              title="Remove from wishlist"
-            />
+            <button type="button" className="rounded-full bg-white p-2 shadow" aria-label="Remove from wishlist" title="Remove from wishlist" onClick={() => removeFromWishlistHandler(data)}>
+              <AiFillHeart size={20} color="red" />
+            </button>
           ) : (
-            <AiOutlineHeart
-              size={22}
-              className="cursor-pointer absolute right-2 top-5"
-              onClick={() => addToWishlistHandler(data)}
-              color={click ? "red" : "#333"}
-              title="Add to wishlist"
-            />
+            <button type="button" className="rounded-full bg-white p-2 shadow" aria-label="Add to wishlist" title="Add to wishlist" onClick={() => addToWishlistHandler(data)}>
+              <AiOutlineHeart size={20} />
+            </button>
           )}
-          <AiOutlineEye
-            size={22}
-            className="cursor-pointer absolute right-2 top-14"
-            onClick={() => setOpen(!open)}
-            color="#333"
-            title="Quick view"
-          />
-          <AiOutlineShoppingCart
-            size={25}
-            className="cursor-pointer absolute right-2 top-24"
-            onClick={() => addToCartHandler(data._id)}
-            color="#444"
-            title="Add to cart"
-          />
+          <button type="button" className="rounded-full bg-white p-2 shadow" aria-label="Quick view" title="Quick view" onClick={() => setOpen(!open)}>
+            <AiOutlineEye size={20} />
+          </button>
+          <button type="button" className="rounded-full bg-white p-2 shadow" aria-label="Add to cart" title="Add to cart" onClick={() => addToCartHandler(data._id)}>
+            <AiOutlineShoppingCart size={20} />
+          </button>
           {open ? <ProductDetailsCard setOpen={setOpen} data={data} /> : null}
         </div>
-      </div>
+      </article>
     </>
   );
 };

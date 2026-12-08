@@ -20,7 +20,7 @@ const BestDeals = () => {
         <div className={`${styles.heading}`}>
           <h1>Best Deals</h1>
         </div>
-        <div className="grid grid-cols-1 gap-[20px] md:grid-cols-2 md:gap-[25px] lg:grid-cols-4 lg:gap-[25px] xl:grid-cols-5 xl:gap-[30px] mb-6 border-0">
+        <div className="mb-6 grid grid-cols-2 gap-3 border-0 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
            {
             data && data.length !== 0 &&(
               <>

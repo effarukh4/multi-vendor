@@ -17,6 +17,7 @@ import { useSelector } from "react-redux";
 import Cart from "../cart/Cart";
 import Wishlist from "../Wishlist/Wishlist";
 import { RxCross1 } from "react-icons/rx";
+import ProductImage from "../Products/ProductImage";
 
 const Header = ({ activeHeading }) => {
   const { isAuthenticated, user } = useSelector((state) => state.user);
@@ -81,10 +82,10 @@ const Header = ({ activeHeading }) => {
                     return (
                       <Link to={`/product/${i._id}`}>
                         <div className="w-full flex items-start-py-3">
-                          <img
-                            src={`${i.images[0]?.url}`}
-                            alt=""
-                            className="w-[40px] h-[40px] mr-[10px]"
+                          <ProductImage
+                            src={i.images?.[0]?.url}
+                            alt={i.name}
+                            className="mr-2.5 h-10 w-10 rounded object-cover"
                           />
                           <h1>{i.name}</h1>
                         </div>
