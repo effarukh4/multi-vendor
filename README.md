@@ -21,7 +21,7 @@ Stripe test keys, (optional) PayPal sandbox app, SMTP account for activation e-m
 cd backend
 cp config/.env.example config/.env      # fill in values
 npm install
-ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='ChangeMe123!' npm run seed   # admin + categories
+ADMIN_EMAIL=you@example.com ADMIN_PASSWORD='ChangeMe123!' npm run seed   # admin + categories + demo products
 npm run dev                              # http://localhost:8000/health
 
 # 2. Socket server

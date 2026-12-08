@@ -43,6 +43,7 @@ export const productReducer = createReducer(initialState, (builder) => {
   })
     .addCase("getAllProductsRequest", (state) => {
     state.isLoading = true;
+    state.error = null;
   })
     .addCase("getAllProductsSuccess", (state, action) => {
     state.isLoading = false;

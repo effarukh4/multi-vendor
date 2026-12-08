@@ -246,7 +246,7 @@ export const navItems = [
     },
     {
       id: 9,
-      title: "Music and Gaming",
+      title: "Music and Instruments",
       subTitle: "",
       image_Url:
         "https://static.vecteezy.com/system/resources/previews/011/996/555/original/3d-black-headphone-illustration-ecommerce-icon-png.png",
@@ -452,7 +452,7 @@ export const navItems = [
       ],
       total_sell: 20,
       stock: 10,
-      category:"Music and Gaming"
+      category:"Music and Instruments"
     },
     {
       id: 4,
@@ -552,7 +552,7 @@ export const navItems = [
     },
     {
       id: 1,
-      category:"Music and Gaming",
+      category:"Music and Instruments",
       name: "Gaming Headphone Asus with mutiple color and free delivery",
       description:
         "Product details are a crucial part of any eCommerce website or online marketplace. These details help the potential customers to make an informed decision about the product they are interested in buying. A well-written product description can also be a powerful marketing tool that can help to increase sales.Product details typically include information about the product's features, specifications, dimensions, weight, materials, and other relevant information that can help customers to understand the product better. The product details section should also include high-quality images and videos of the product, as well as customer reviews and ratings.",

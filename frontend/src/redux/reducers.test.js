@@ -40,6 +40,11 @@ describe("product / event / order reducers", () => {
     expect(s.allProducts).toHaveLength(1);
     expect(s.isLoading).toBe(false);
   });
+  it("getAllProductsRequest clears a previous fetch error", () => {
+    const failed = productReducer(undefined, act("getAllProductsFailed", "Network Error"));
+    const retry = productReducer(failed, act("getAllProductsRequest"));
+    expect(retry).toMatchObject({ isLoading: true, error: null });
+  });
   it("getAllEventsSuccess stores events", () => expect(eventReducer(undefined, act("getAlleventsSuccess", [{ _id: "e" }])).allEvents).toHaveLength(1));
   it("getAllOrdersUserSuccess stores orders", () => expect(orderReducer(undefined, act("getAllOrdersUserSuccess", [{ _id: "o" }])).orders).toHaveLength(1));
 });

@@ -68,6 +68,8 @@ const ProductCard = ({ data,isEvent }) => {
           <img
             src={`${data.images && data.images[0]?.url}`}
             alt=""
+            loading="lazy"
+            decoding="async"
             className="w-full h-[170px] object-contain"
           />
         </Link>

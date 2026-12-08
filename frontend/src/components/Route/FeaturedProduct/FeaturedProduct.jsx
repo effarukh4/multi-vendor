@@ -4,7 +4,7 @@ import styles from "../../../styles/styles";
 import ProductCard from "../ProductCard/ProductCard";
 
 const FeaturedProduct = () => {
-  const {allProducts} = useSelector((state) => state.products);
+  const { allProducts, error } = useSelector((state) => state.products);
    
   return (
     <div>
@@ -21,7 +21,7 @@ const FeaturedProduct = () => {
             )
            }
         </div>
-        {(!allProducts || allProducts.length === 0) && (
+        {(!allProducts || allProducts.length === 0) && !error && (
           <p className="pb-12 text-center text-gray-500">No products yet. Check back soon, or be the first to <a href="/shop-create" className="text-[#3321c8] underline">open a store</a>.</p>
         )}
       </div>
